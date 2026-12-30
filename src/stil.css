@@ -1,0 +1,208 @@
+:root {
+  --ozadje: #0c0c10;
+  --barva: #c1a8ff;
+  --siva: #b7b6c1;
+  --crta: #2b2b32;
+  color: #faf9fc;
+  background: var(--ozadje);
+  font: 16px 'DM Sans Variable', sans-serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0 }
+button, a { transition: color .2s, background .2s, transform .2s }
+button:hover, a:hover, strong, em { color: var(--barva) }
+:focus-visible { outline: 3px solid var(--barva); outline-offset: 4px }
+svg { flex-shrink: 0 }
+h1, h2, h3 { font-weight: 550; letter-spacing: -.045em; line-height: 1.1 }
+h1 { font-size: clamp(42px, 5vw, 72px); margin: 24px 0 }
+h2 { font-size: clamp(30px, 2.8vw, 44px) }
+h3 { font-size: clamp(24px, 2vw, 32px) }
+p { color: #c5c4ce; font-size: 18px; line-height: 1.65; margin: 18px 0 }
+.okvir { width: min(87%, 1360px); margin: auto }
+.vrstica, .akcije, .galerija, .shema, nav { display: flex; align-items: center; gap: 20px }
+.vrstica { justify-content: space-between }
+.logo, .napredek, .gumb, .predvajaj, .cas, .nazaj, .povezava, .oznaka {
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 550
+}
+
+/* Navigacija */
+header { border-bottom: 1px solid #ffffff17; background: #0a0a0e; position: relative; z-index: 1 }
+header .okvir { height: 82px }
+.logo { font-size: 26px; font-weight: 700; letter-spacing: -.055em }
+.logo svg { color: var(--barva); transition: transform .6s }
+.logo:hover svg { transform: rotate(65deg) }
+nav { gap: clamp(23px, 3vw, 50px) }
+nav a { position: relative; font-size: 15px; color: #cccad2; font-weight: 500; padding: 10px 0 }
+nav [aria-current] { color: var(--barva) }
+nav [aria-current]::after {
+  content: ''; position: absolute; bottom: 1px; left: 0; right: 0; background: currentColor; height: 2px
+}
+.napredek { border: 1px solid #35343c; border-radius: 30px; padding: 11px 17px; font-size: 14px; gap: 9px }
+.napredek b { color: var(--barva); font-weight: 600 }
+.krog {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: conic-gradient(var(--barva) var(--delez), #56545f 0);
+  position: relative
+}
+.krog::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--ozadje) }
+.meni { display: none }
+
+/* Naslovna fotografija in prehod med slikami */
+.uvod { position: relative; isolation: isolate; background: #08080b; overflow: hidden }
+.ozadje {
+  position: absolute; top: 0; right: -7%; width: 73%; height: 100%; object-fit: cover; object-position: center 53%;
+  z-index: -2; animation: prikaz .65s ease-out
+}
+.uvod::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #08080b 34%, #08080be8 40%, transparent 68%),
+    linear-gradient(0deg, #08080bf2, transparent 26%), linear-gradient(#08080b30, transparent 40%)
+}
+.uvod .okvir { position: relative; padding: clamp(70px, 6vw, 105px) 0 clamp(90px, 7.8vw, 135px) }
+.oznaka { color: var(--barva); font-size: 12px; text-transform: uppercase; letter-spacing: .16em; font-weight: 650; gap: 14px }
+.oznaka::before { content: ''; width: 36px; height: 2px; background: currentColor }
+.uvod h1 { font-size: min(5.65vw, 91px); line-height: 1.02; letter-spacing: -.061em; margin: 26px 0 }
+.uvod em { font: italic 1.15em/.98 Georgia, serif; letter-spacing: -.055em }
+.uvod p { width: min(42vw, 535px); line-height: 1.6; text-wrap: pretty }
+.akcije { margin-top: 36px; gap: 29px }
+.gumb {
+  color: #13101d; background: var(--barva); padding: 0 25px; min-height: 54px;
+  border-radius: 30px; font-weight: 650; gap: 22px
+}
+.gumb:hover { background: #d3c2ff; color: #0d0a15; transform: translateY(-2px) }
+.gumb svg, .kartica svg { transition: transform .25s }
+.gumb:hover svg { transform: translateX(4px) }
+.predvajaj { font-size: 15px; gap: 12px }
+.predvajaj span, .galerija button, .stevilka {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff55; border-radius: 50%
+}
+.predvajaj span { padding-left: 2px }
+.predvajaj:hover span, .galerija button:hover { border-color: var(--barva); background: #c1a8ff22 }
+.galerija { position: absolute; right: 0; bottom: 33px; gap: 10px }
+.galerija div { margin-right: 12px; text-align: right; font-weight: 550 }
+.galerija small { display: block; color: #ceccd4; margin-top: 3px; font-weight: 400 }
+.galerija svg { width: 20px }
+
+/* Tri povezave do poglavij */
+#poglavja { padding: 50px 0 76px }
+.cas, .nazaj, footer { color: var(--siva); font-size: 14px; font-weight: 450 }
+.kartice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 27px }
+.kartica {
+  position: relative; isolation: isolate; display: flex; align-items: end; justify-content: space-between;
+  overflow: hidden; border-radius: 17px; aspect-ratio: 1.47; padding: 26px; background: #18171d
+}
+.kartica img, .kartica::before {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s
+}
+.kartica::before { content: ''; background: linear-gradient(transparent 28%, #030307ee); z-index: -1 }
+.kartica:hover img { transform: scale(1.07) }
+.kartica:hover > svg { transform: translate(3px, -3px) }
+.stevilka {
+  position: absolute; left: 20px; top: 20px; background: #0d0c1199; backdrop-filter: blur(12px);
+  width: 40px; height: 40px; font-size: 14px; font-weight: 550; color: white
+}
+.kartica h3 { margin-bottom: 7px }
+.kartica div span { font-size: 14px; color: #d2d1d9 }
+footer.okvir { border-top: 1px solid var(--crta); padding: 28px 0 }
+
+/* Podstrani */
+article { width: min(87%, 1000px); margin: 65px auto 90px; animation: prikaz .45s }
+article p { max-width: 760px }
+article > h2 { margin-top: 52px }
+article > .gumb { margin-top: 20px }
+.uvodno { font-size: 21px }
+.nazaj { display: flex; width: fit-content; margin-bottom: 40px }
+.stolpca { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; margin: 45px 0 }
+.stolpca img, .stolpca iframe { width: 100%; aspect-ratio: 1.5; border-radius: 14px; border: 0; object-fit: cover }
+.stolpca iframe { aspect-ratio: 16/9; margin-bottom: 10px }
+.povezava { color: var(--barva) }
+.povezava:hover, .nazaj:hover { color: white }
+.poskus { margin: 35px 0; text-align: center }
+.poskus p { margin: 14px auto; font-size: 16px }
+.poskus input { width: calc(100% - 84px); accent-color: var(--barva); cursor: grab; margin: 14px 0 }
+.dez { position: relative; margin: 0 50px; height: 142px; color: var(--barva) }
+.dez svg { position: absolute; bottom: 0; left: var(--x); transform: translateX(-50%) }
+/* Prozoren pas okoli obiskovalca prekrije dež. */
+.dez::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 1px 14px, #b8c5ff, transparent) 0 0 / 17px 49px,
+              radial-gradient(ellipse 1px 10px, #92bdff, transparent) 0 0 / 23px 31px;
+  mask-image: linear-gradient(to right, black calc(var(--x) - 46px), transparent calc(var(--x) - 38px),
+                            transparent calc(var(--x) + 38px), black calc(var(--x) + 46px));
+  animation: padanje .55s linear infinite
+}
+@keyframes padanje { to { background-position: 0 147px, 0 124px } }
+.shema { padding: 28px 0; border-block: 1px solid var(--crta); text-align: center; font-size: 18px }
+.shema div { flex: 1 }
+.shema small { display: block; color: var(--barva); margin-bottom: 6px }
+.shema svg { color: var(--siva) }
+.naloga, dialog { background: #19181f; border: 1px solid #33313c; border-radius: 20px; padding: 34px }
+.naloga h3 { margin: 22px 0; line-height: 1.3 }
+.naloga button, dialog label { display: flex; align-items: center; width: 100%; text-align: left; gap: 12px; padding: 16px; border: 1px solid #494752; border-radius: 10px; margin-top: 10px; cursor: pointer }
+.naloga button:hover, dialog label:hover { background: #212128 }
+.naloga [aria-pressed=true] { border-color: var(--barva); color: var(--barva) }
+.konec { margin-top: 32px }
+.vrsticaVira { padding: 22px 0; border-bottom: 1px solid var(--crta); font-size: 18px }
+.vrsticaVira span { margin-left: auto }
+.kviz { margin-top: 36px; padding: 18px; background: white; color: #17151e; border-radius: 16px }
+dialog { width: min(92vw, 550px); color: white; max-height: 90dvh; animation: prikaz .3s }
+dialog:has(.video.h5p) { width: min(95vw, 860px) }
+dialog::backdrop { background: #030306c9; backdrop-filter: blur(8px) }
+dialog input { accent-color: var(--barva); width: 20px; height: 20px }
+dialog .h5p { display: block; overflow: hidden; border-radius: 10px; color: #111 }
+body:has(dialog[open]) { overflow: hidden }
+@keyframes prikaz { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+@media (max-width: 950px) {
+  header .okvir { height: 70px }
+  .meni { display: flex }
+  .napredek { margin-left: auto }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #111116; padding: 20px 6.5%; border-bottom: 1px solid var(--crta) }
+  nav.odprt { display: flex; flex-direction: column; align-items: start; gap: 5px }
+  .uvod p { width: 54%; font-size: 17px }
+  .uvod h1 { font-size: 6.5vw }
+  .uvod .okvir { padding-bottom: 122px }
+  .kartice { gap: 12px }
+  .kartica { aspect-ratio: .95; padding: 18px }
+  .stolpca { grid-template-columns: 1fr; gap: 20px }
+  .stolpca img { max-height: 420px }
+}
+@media (max-width: 700px) {
+  .logo { font-size: 21px; gap: 5px }
+  .logo svg { width: 33px }
+  .napredek { font-size: 12px; padding: 8px 11px; gap: 6px }
+  .napredek b { display: none }
+  header .okvir { gap: 12px }
+  .ozadje { top: 0; right: 0; width: 100%; height: 63vw; object-position: 50% 50% }
+  .uvod::before { background: linear-gradient(transparent 25vw, #08080b 63vw) }
+  .uvod .okvir { padding: 56vw 0 43px }
+  .uvod h1 { font-size: 9.6vw; margin: 19px 0 }
+  .uvod em { font-size: 1.3em }
+  .uvod p { width: 100%; font-size: 16px }
+  .oznaka { font-size: 10px }
+  .galerija { top: 39vw; bottom: auto; gap: 7px }
+  .galerija div { font-size: 13px; text-shadow: 0 1px 5px black }
+  .galerija button, .predvajaj span { width: 36px; height: 36px; background: #0a0a0c88 }
+  .gumb { padding: 0 17px; min-height: 48px; font-size: 14px; gap: 9px }
+  .predvajaj { font-size: 13px; gap: 7px }
+  .akcije { gap: 18px; margin-top: 25px; flex-wrap: wrap }
+  #poglavja { padding: 32px 0 }
+  .kartice { grid-template-columns: 1fr; gap: 20px; margin-top: 20px }
+  .kartica { aspect-ratio: 1.5; padding: 22px }
+  footer.okvir, .shema, .konec { flex-direction: column; gap: 14px }
+  .shema svg { transform: rotate(90deg) }
+  article { margin: 35px auto 60px }
+  article p, .vrsticaVira { font-size: 16px }
+  .vrsticaVira { flex-wrap: wrap; gap: 10px }
+  .vrsticaVira span { order: 3; width: 100% }
+  .vrsticaVira svg { width: 19px }
+  .naloga, dialog { padding: 18px }
+  .kviz { padding: 15px 11px }
+  dialog p { font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto }
+}

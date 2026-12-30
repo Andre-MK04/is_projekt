@@ -1,0 +1,58 @@
+INTERART — Interaktivni sistemi v umetnosti
+Interaktivni sistemi 1, NTF, 2026/27
+Andre Morales Kalamar
+
+ZAGON
+
+Potrebuješ Node.js 22.12 ali novejši in npm. V terminalu odpri mapo
+s package.json in izvedi naslednja ukaza.
+
+    npm ci
+    npm run dev
+
+Odpri lokalni naslov, ki ga izpiše Vite. Server ustaviš s Ctrl+C.
+Za prvi prenos knjižnic, ogled posnetka na YouTubu in zunanje vire
+potrebuješ internet. Obe dejavnosti H5P se predvajata lokalno.
+Zaradi nalaganja modulov in H5P stran odpri prek strežnika.
+
+Za preverjanje končne različice izvedi npm run build in nato
+npm run preview. Vite ustvari mapo dist s pripravljeno stranjo.
+
+DATOTEKE
+
+index.html            Osnovna stran z elementom root za React.
+src/main.jsx          Komponente, navigacija, interakcije in napredek.
+src/vsebina.js        Besedila, galerija, vprašanja poglavij in viri.
+src/stil.css          Barve, postavitev, animacije in prilagoditve zaslonu.
+gradivo/              Pet fotografij iz seminarja in dva paketa H5P.
+  video.h5p           Interactive Video z animacijo in dvema vprašanjema.
+  kviz.h5p            Question Set s šestimi nalogami. Izbira odgovora,
+                      drži/ne drži in dopolnjevanje besedila.
+vite.config.js        Pred zagonom kopira predvajalnik in razširi paketa
+                      H5P v node_modules/.is1, ki jo Vite javno streže.
+package.json          Ukazi in seznam potrebnih knjižnic.
+package-lock.json     Različice knjižnic za ponovljivo namestitev.
+.gitignore            Izloči samodejno ustvarjene mape in datoteke.
+
+DELOVANJE
+
+Uvod vodi do treh poglavij. V prvem premakni drsnik in si oglej video.
+Na manjšem zaslonu ob premoru pritisni »Vprašanje«. V drugem poglavju
+je vdelan posnetek predstave. Vsako poglavje se konča s kratko nalogo.
+Opravljena poglavja označiš ročno na dnu poglavja ali v oknu Moj napredek.
+Oznake se shranijo v lokalni pomnilnik brskalnika. Rezultat končnega
+kviza je ločen od oznak. Za uspeh potrebuješ vsaj 5 od 6 točk.
+
+PRIMERI SPREMEMB
+
+1. V src/vsebina.js spremeni minute enega poglavja. Uvod z reduce
+   sešteje minute vseh poglavij in prikaže nov skupni čas.
+2. V src/main.jsx poišči komponento Dez. Zamenjaj začetni useState(50)
+   z useState(25). Figura se po osvežitvi pojavi na četrtini poti.
+   Dogodek onChange ob premiku drsnika nastavi novo vrednost. CSS
+   spremenljivka --x hkrati določi položaj figure in suhega pasu.
+3. V komponenti Naloga primerjaj izbira in p.pravilen. Indeksi se začnejo
+   z 0. Če zamenjaš vrstni red dveh odgovorov v src/vsebina.js, popravi
+   tudi indeks pravilnega odgovora.
+4. V src/stil.css spremeni --barva ali širino v pravilu @media. Preveri
+   preklop med vodoravno navigacijo in mobilnim menijem.
